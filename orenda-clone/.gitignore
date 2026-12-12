@@ -26,3 +26,10 @@ Thumbs.db
 *.swp
 
 # dist/ contains the website source and must be tracked.
+
+# Vercel local project metadata
+.vercel/
+
+# Next.js build output
+.next/
+out/

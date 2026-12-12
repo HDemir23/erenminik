@@ -1,0 +1,12 @@
+{
+  "name": "erenweb",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix orenda-clone run dev",
+    "build": "npm --prefix orenda-clone run build",
+    "start": "npm --prefix orenda-clone run start"
+  },
+  "workspaces": [
+    "orenda-clone"
+  ]
+}
