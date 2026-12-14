@@ -1,12 +1,18 @@
 {
-  "name": "erenweb",
+  "name": "ern-data",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "npm --prefix orenda-clone run dev",
-    "build": "npm --prefix orenda-clone run build",
-    "start": "npm --prefix orenda-clone run start"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "sirv out --port 4173"
   },
-  "workspaces": [
-    "orenda-clone"
-  ]
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "sirv-cli": "3.0.1"
+  }
 }
