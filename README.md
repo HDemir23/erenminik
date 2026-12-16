@@ -20,7 +20,7 @@ npm start
 
 [Üretim önizlemesi](http://localhost:4173) son derlemenin çıktısını sunar. Kaynakları değiştirdikten sonra yeniden derleyin. Statik sunucuda yalnızca `out/` klasörünün içeriğini yayımlayın. Yayında Node.js gerekmez.
 
-Vercel proje kökü depo köküdür. Panelde eski `orenda-clone` dizini seçiliyse kaldırın. `vercel.json` Next.js derlemesini ve statik çıktı dizinini tanımlar.
+Vercel'de proje kökü olarak depo kökünü, çerçeve olarak Next.js'i seçin. **Output Directory** ayarını otomatik bırakın. Vercel derleme bilgilerini `.next/` dizininden okur. `out/` dizinini yerel önizleme ve diğer statik sunucular için kullanın.
 
 ## İçeriği düzenleme
 
