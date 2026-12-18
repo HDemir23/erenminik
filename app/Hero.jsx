@@ -3,28 +3,8 @@
 import { useEffect, useState } from "react";
 import { Icon } from "./ui";
 
-const slides = [
-  {
-    image: "dis-mekan",
-    alt: "Dış cepheye monte edilmiş güvenlik kamerası",
-    title: <>Her açıdan<br />güvendesiniz<span>.</span></>,
-    description: "Eviniz ve iş yeriniz için kamera sistemleri kuruyor, kurulum sonrası teknik destek sağlıyoruz.",
-  },
-  {
-    image: "kubbe",
-    alt: "Tavana monte edilmiş kubbe tipi kamera",
-    title: <>İş yeriniz<br />göz önünde<span>.</span></>,
-    description: "Ofis, mağaza ve depolarınız için girişleri ve ortak alanları kapsayan kamera sistemleri kuruyoruz.",
-  },
-  {
-    image: "ev",
-    alt: "Beyaz bir rafta akıllı ev kamerası",
-    title: <>Evde neler<br />oluyor<span>?</span></>,
-    description: "İç mekân kameralarıyla evinizi telefonunuzdan canlı izleyin, dilediğiniz an kayıtlara ulaşın.",
-  },
-];
-
-export default function Hero() {
+export default function Hero({ hero, services }) {
+  const { slides } = hero;
   const [selected, setSelected] = useState(null);
   const index = selected ?? 0;
   const [interactive, setInteractive] = useState(false);
@@ -39,7 +19,7 @@ export default function Hero() {
   }
 
   return (
-    <section className="hero" aria-label="Güvenlik kamerası çözümleri">
+    <section className="hero" aria-label={hero.label}>
       <div className="stage">
         <picture>
           <source media="(max-width: 760px)" srcSet={`${path}-sm.webp`} type="image/webp" />
@@ -49,24 +29,24 @@ export default function Hero() {
       </div>
       <div className="wrap hero-inner">
         <div className="copy">
-          <p className="label"><Icon name="shield-check" /> Güvenlik Kamera Sistemleri</p>
+          <p className="label"><Icon name="shield-check" /> {hero.label}</p>
           <div className={selected !== null ? "changing" : ""} aria-live="polite" aria-atomic="true">
             <div className="slide" key={slide.image}>
-              <h1>{slide.title}</h1>
+              <h1>{slide.title[0]} <br />{slide.title[1]}<span>{slide.punctuation ?? "."}</span></h1>
               <p>{slide.description}</p>
             </div>
           </div>
           <div className="actions">
-            <a className="button" href="#teklif">Teklif Al <Icon name="arrow-up-right" /></a>
-            <a className="more" href="#hizmetlerimiz">Hizmetlerimiz <Icon name="arrow-down" /></a>
+            <a className="button" href="#teklif">{hero.quote} <Icon name="arrow-up-right" /></a>
+            <a className="more" href="#hizmetlerimiz">{services} <Icon name="arrow-down" /></a>
           </div>
         </div>
         {interactive && count > 1 && (
           <div className="controls">
-            <button type="button" className="circle" aria-label="Önceki çözüm" onClick={() => step(-1)}>
+            <button type="button" className="circle" aria-label={hero.previous} onClick={() => step(-1)}>
               <Icon name="arrow-left" />
             </button>
-            <button type="button" className="circle" aria-label="Sonraki çözüm" onClick={() => step(1)}>
+            <button type="button" className="circle" aria-label={hero.next} onClick={() => step(1)}>
               <Icon name="arrow-right" />
             </button>
             <span className="counter" aria-hidden="true">

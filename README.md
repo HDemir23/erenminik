@@ -1,6 +1,6 @@
-# ERN Data
+# Maftech Güvenlik Sistemleri
 
-React ve Next.js App Router ile hazırlanan Türkçe güvenlik kamerası sitesi. Node.js 20.9 veya üzeri ve npm gerekir.
+React ve Next.js App Router ile hazırlanan güvenlik kamerası sitesi. Ana sayfa (`/`) her zaman Türkçe açılır. İngilizce sürüme (`/en/`) üst menüdeki TR ve EN bağlantılarıyla geçilebilir. Node.js 20.9 veya üzeri ve npm gerekir.
 
 ## Geliştirme
 
@@ -24,9 +24,9 @@ Vercel'de proje kökü olarak depo kökünü, çerçeve olarak Next.js'i seçin.
 
 ## İçeriği düzenleme
 
-- `app/layout.jsx` sayfa dili, başlık ve açıklamayı içerir.
-- `app/page.jsx` bölümleri bir araya getirir. Hizmetler, sorular, şirket tanıtımı ve iletişim adresi buradadır.
-- `app/Hero.jsx` galeri içeriğini ve geçişleri yönetir. Yeni kamera için `slides` dizisine bir öğe ekleyin. `image` alanına yazdığınız adla `public/assets/images/` altına geniş WebP, mobil WebP (`-sm.webp`) ve yedek JPEG (`.jpg`) koyun.
+- Türkçe metinler `app/(tr)/page.jsx`, İngilizce metinler `app/en/page.jsx` dosyasındadır. Her dilin `layout.jsx` dosyasında sayfa başlığı, açıklaması ve dili yer alır.
+- `app/Home.jsx` ortak bölümleri bir araya getirir. İletişim bölümü, teklif formu ve sayfa altındaki bağlantı aynı `email` değerini kullanır. Alt bilgi metinleri her dilin `page.jsx` dosyasındaki `footer` alanındadır.
+- `app/Hero.jsx` galeri geçişlerini yönetir. Yeni kamera için iki dilde de `hero.slides` dizisine bir öğe ekleyin. `image` alanına yazdığınız adla `public/assets/images/` altına geniş WebP, mobil WebP (`-sm.webp`) ve yedek JPEG (`.jpg`) koyun.
 - `app/Header.jsx` masaüstü ve mobil menüyü, `app/ui.jsx` marka ve simgeleri içerir.
 - `app/QuoteForm.jsx` ziyaretçinin e-posta uygulamasında bir taslak açar. Gönderimi ziyaretçi tamamlar. Site herhangi bir form verisi kaydetmez.
 - `app/globals.css` yerleşimi, renkleri ve hareketleri belirler. `app/ScrollReveals.jsx` ekrana giren bölümlerin animasyonlarını tetikler.
@@ -41,7 +41,7 @@ Kontrol için 320, 768 ve 1440 piksel genişliklerde menüyü, galeri düğmeler
 
 ## Görsel kaynakları
 
-Manrope yazı tipi ve Phosphor simgeleri yerel olarak sunulur. Lisanslar `public/assets/fonts/LICENSE` ve `public/assets/PHOSPHOR-LICENSE` dosyalarında bulunur. Logoda Phosphor Aperture Fill simgesi kullanıldı.
+Başlıklarda Space Grotesk, metinlerde ve menülerde Manrope kullanılır. Yazı tipleri ve Phosphor simgeleri yerel olarak sunulur. Lisanslar `public/assets/fonts/SPACE-GROTESK-LICENSE`, `public/assets/fonts/LICENSE` ve `public/assets/PHOSPHOR-LICENSE` dosyalarında bulunur. Maftech logosu `app/ui.jsx` içinde SVG olarak çizilir. Sekme simgesi `public/assets/maftech-icon.svg` dosyasındadır.
 
 `public/assets/images/` içindeki görseller yerleşik ImageGen ile üretildi. Ürünler ve teknisyen temsilidir.
 

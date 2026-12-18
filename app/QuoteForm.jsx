@@ -2,31 +2,26 @@
 
 import { Icon } from "./ui";
 
-export default function QuoteForm({ email }) {
-  const subject = encodeURIComponent("Kamera sistemi teklif talebi");
-  const mailto = `mailto:${email}?subject=${subject}`;
+export default function QuoteForm({ email, copy }) {
+  const mailto = `mailto:${email}?subject=${encodeURIComponent(copy.subject)}`;
 
   function prepareEmail(event) {
     event.preventDefault();
     const { yer, mesaj } = event.currentTarget.elements;
-    const body = `Merhaba,\n\n${yer.value} için kamera sistemi teklifi almak istiyorum.\n\n${mesaj.value.trim()}`;
-    window.location.href = `${mailto}&body=${encodeURIComponent(body)}`;
+    const body = `${copy.intro}\n\n${copy.location}: ${yer.value}\n\n${mesaj.value.trim()}`;
+    window.location.href = `${mailto}&body=${encodeURIComponent(body.trim())}`;
   }
 
   return (
     <form action={mailto} method="post" encType="text/plain" onSubmit={prepareEmail}>
-      <label htmlFor="yer">Kurulum yeri</label>
+      <label htmlFor="yer">{copy.location}</label>
       <select id="yer" name="yer">
-        <option>Ev</option>
-        <option>Apartman veya site</option>
-        <option>Ofis veya mağaza</option>
-        <option>Depo veya fabrika</option>
-        <option>Diğer</option>
+        {copy.locations.map(location => <option key={location}>{location}</option>)}
       </select>
-      <label htmlFor="mesaj">Proje detayları (isteğe bağlı)</label>
-      <textarea id="mesaj" name="mesaj" rows={3} maxLength={500} placeholder="İlçe, kamera sayısı veya özel ihtiyaçlarınız" />
-      <p>Talebiniz e-posta uygulamanızda açılır. Göndermeden önce düzenleyebilirsiniz.</p>
-      <button className="button" type="submit">E-posta Hazırla <Icon name="arrow-up-right" /></button>
+      <label htmlFor="mesaj">{copy.details}</label>
+      <textarea id="mesaj" name="mesaj" rows={3} maxLength={500} placeholder={copy.placeholder} />
+      <p>{copy.hint}</p>
+      <button className="button" type="submit">{copy.submit} <Icon name="arrow-up-right" /></button>
     </form>
   );
 }

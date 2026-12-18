@@ -1,20 +1,19 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Brand, Icon } from "./ui";
+import { Brand, Icon, LanguageSwitcher, SectionLinks } from "./ui";
 
-function Navigation() {
+function Navigation({ nav }) {
   return (
-    <nav aria-label="Ana menü">
-      <a href="#ana-sayfa" aria-current="page">Ana Sayfa</a>
-      <a href="#hizmetlerimiz">Hizmetlerimiz</a>
-      <a href="#hakkimizda">Hakkımızda</a>
-      <a href="#sss">Sıkça Sorulanlar</a>
+    <nav className="navigation" aria-label={nav.main}>
+      <a href="#ana-sayfa" aria-current="page">{nav.home}</a>
+      <SectionLinks nav={nav} />
+      <a className="mobile-contact" href="#iletisim">{nav.contact}</a>
     </nav>
   );
 }
 
-export default function Header() {
+export default function Header({ lang, nav }) {
   const mobile = useRef(null);
 
   useEffect(() => {
@@ -42,12 +41,13 @@ export default function Header() {
 
   return (
     <header className="wrap header">
-      <Brand />
-      <Navigation />
-      <a className="button dark" href="#iletisim">İletişime Geç <Icon name="arrow-up-right" /></a>
+      <Brand home={nav.home} tagline={nav.tagline} />
+      <Navigation nav={nav} />
+      <LanguageSwitcher lang={lang} label={nav.language} compact />
+      <a className="button dark" href="#iletisim">{nav.contact} <Icon name="arrow-up-right" /></a>
       <details className="mobile-menu" ref={mobile}>
-        <summary className="circle" aria-label="Menü"><Icon name="list" /></summary>
-        <Navigation />
+        <summary className="circle" aria-label={nav.menu}><Icon name="list" /></summary>
+        <Navigation nav={nav} />
       </details>
     </header>
   );
